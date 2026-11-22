@@ -30,8 +30,7 @@ class GameModel:
         self.galaxy = Galaxy()
         # Add the galaxy to receive calendar updates both daily and monthly
         self.calendar.add_daily_observer(self.galaxy)
-        self.calendar.add_monthly_observer(self.galaxy)
-        self.calendar.add_regular_observer(self.galaxy)
+
 
         # Setup Nations 
         self.player_nation = Nation(name="UNE")
