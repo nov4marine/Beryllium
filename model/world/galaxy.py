@@ -10,8 +10,7 @@ class Galaxy:
     def __init__(self, galaxy_size=6000, num_stars=1000):
         """THE HEART OF THE GALAXY GENERATION ALGORITHM BY HORUS LUPERCAL"""
         self.galaxy_size = galaxy_size # Maximum radius from center
-        self.num_stars = num_stars
-        self.galaxy_disk = None  # Placeholder for galactic disk image
+        self.num_stars = num_stars # Total number of star systems in the galaxy
 
         # Step 1: Generate stars, and their respective solar systems
         self.solar_systems = self._generate_galaxy_stars(num_stars, galaxy_size)
@@ -60,9 +59,6 @@ class Galaxy:
                 if not too_close:
                     break
 
-            # Assign random attributes to the star
-            radius = random.randint(20, 30)
-            color = random.choice(star_colors)
             name = f"star {i + 1}"
 
             star = SolarSystem(
@@ -162,26 +158,11 @@ class Galaxy:
             if surf_w < 1 or surf_h < 1:
                 continue
 
-    def deploy_nations(self, nations):
-        # Select potential starting systems
+    def pick_unowned_system(self):
         unowned_systems = [s for s in self.solar_systems if s.owner is None]
+        your_pick = random.choice(unowned_systems)
+        return your_pick
 
-        if len(unowned_systems) < len(nations):
-            print("Not enough unowned systems to place all empires.")
-            return
-
-        # Choose starting systems that are far apart
-        # This is a simplified approach, a more complex version might use a
-        # distance metric or a grid system.
-        starting_systems = random.sample(unowned_systems, len(nations))
-
-        for i, nation in enumerate(nations):
-            system = starting_systems[i]
-            system.owner = nation
-            nation.solar_systems.append(system)
-            print(f"Nation {nation.name} deployed to system {system.name}. Consequently, system owner is now {system.owner}")
-            system.assign_capital(nation)
-
-    def on_daily_update(self, time_delta=1):
+    def on_update(self, time_delta=1):
         for system in self.solar_systems:
             system.on_update(time_delta)  

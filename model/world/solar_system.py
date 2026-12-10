@@ -83,13 +83,14 @@ class SolarSystem:
                 for m in range(num_moons):
                     moon_radius = planet.size + 100 * (m + 1)
                     moon_angle = random.uniform(0, 2 * math.pi)
+                    moon_speed = 2 / moon_radius * 0.5
                     moon = Moon(
                         name=f"{planet.name} Moon {m + 1}",
                         radius=moon_radius,
                         size=self.determine_planet_size("moon"),
                         color=(180, 180, 180),
                         angle=moon_angle,
-                        speed=random.uniform(0.001, 0.003),
+                        speed=moon_speed,
                         parent=planet
                     )
                     bodies.append(moon)
@@ -113,22 +114,15 @@ class SolarSystem:
 
         return bodies
 
-    def assign_capital(self, nation):
+    def pick_homeworld_candidate(self):
         planets = [i for i in self.bodies if i.parent is not None]
         if not planets:
             raise Exception(f"No planets found in system {self.name}")
         planet = random.choice(planets)
-        print(planet)
-
         # Set planet as habitable and assign properties
         planet.type = "rocky"
-        # planet.habitable = True
-        #planet.name = nation.homeworld["planet_name"]
-        #planet.climate = nation.homeworld["climate"]
-        #self.name = nation.homeworld["system_name"]
-        nation.planets.append(planet)
-        nation.capital = planet
-        nation.initialize_nation()
+        planet.habitable = True
+        return planet
 
     def determine_planet_type(self, distance_ratio):
         x = distance_ratio
@@ -166,41 +160,6 @@ class SolarSystem:
 
     def get_asteroids(self):
         return [b for b in self.bodies if b.body_type == "asteroid"]
-
-    @staticmethod
-    def assign_capital_system(galaxy, nation):
-        """
-        Assigns a random SolarSystem and planet as the nation's homeworld.
-        Modifies the planet to be habitable and sets its properties.
-        Returns (planet, system_name).
-        currently deprecated in favor of SolarSystem.assign_capital
-        """
-        # Pick a random SolarSystem that is not already owned
-        unowned_systems = [s for s in galaxy.solar_systems.values() if s.owner is None]
-        if not unowned_systems:
-            raise Exception("No unowned solar systems available for capital assignment.")
-        system = random.choice(unowned_systems)
-        system.owner = nation
-
-        # Prefer rocky planets, fallback to any planet
-        rocky_planets = [p for p in system.get_planets() if getattr(p, "type", None) == "rocky"]
-        if rocky_planets:
-            planet = random.choice(rocky_planets)
-        else:
-            planets = system.get_planets()
-            if not planets:
-                raise Exception(f"No planets found in system {system.name}")
-            planet = random.choice(planets)
-
-        # Set planet as habitable and assign properties
-        planet.habitable = True
-        planet.type = "rocky"
-        planet.name = nation.homeworld["homeworld"]["planet"]
-        planet.climate = nation.homeworld["homeworld"]["climate"]
-        planet.color = (0, 255, 255)  # Optional: visually mark as habitable
-
-        return planet, system.name
-
 
 # --- Celestial Body Classes ---
 
