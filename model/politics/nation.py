@@ -15,7 +15,7 @@ class Nation:
         self.solar_systems = []  # List of all owned solar systems
         self.capital = None
 
-        self.treasury = 1000
+        self.treasury = 10000
 
         self.national_market = Market()
 
