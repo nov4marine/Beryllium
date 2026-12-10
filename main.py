@@ -63,3 +63,18 @@ TODO:
 9. Learn how to do logging. Embrace excitement of true spreadsheet simulation.
 10. Pytest? Kind of 9 and a half here ^
 """
+
+"""
+December 2026 progress report and immediate goals:
+Game runs. Nation, Galaxy, SolarSystem, and Model are all in pretty good shape. 
+Calendar works fine for model purposes. 
+Next step: evaluate nation's setup capital function.
+Then: onto an overhauled and simplified Colony class, in pursuit of a runnable economy loop. 
+Then: Overhaul persistent UI. Architecture is probably(?) fine, but definitely needs a redo. Remember to use 
+    both arcade's gui, your weird custom one using arcade sprites, and that minimalistic pre-built framework one. 
+Then: maybe start adding some inputs/interactions? Make buttons and dropdowns and make them do things. 
+    Maybe make an input manager of some kind? Maybe 1 for each view? At least for the prebuilt framework. 
+    
+I should probably check how the fuck the Voronoi sov map works at some point too. No idea tbh. I mean it *works* fine
+    at the moment. Only issue is cell at the edge of galaxy goes out to fuckin infinity?
+"""
